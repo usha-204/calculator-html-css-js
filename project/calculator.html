@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Calculator</title> 
+<link rel="stylesheet" href="nova.css">
+<script src="cal.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <div class="logo">N</div>
+      <div>
+        <h1>Nova Calculator</h1>
+        <div class="subtitle">Simple calculations, smarter tools</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" title="Toggle light/dark mode" aria-label="Toggle theme">☾</button>
+      <button class="icon-btn" id="historyBtn" title="View history" aria-label="View history">◷</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <div class="topline">
+        <div class="section-title">Calculator</div>
+        <button class="pill" id="scientificToggle" aria-expanded="false">⚗ Scientific</button>
+      </div>
+
+      <div class="display">
+        <div class="expression" id="expression" aria-live="polite">Ready to calculate</div>
+        <div class="result" id="result" aria-live="polite">0</div>
+      </div>
+
+      <div class="scientific" id="scientificKeys">
+        <button class="key small operator" data-insert="sin(">sin</button>
+        <button class="key small operator" data-insert="cos(">cos</button>
+        <button class="key small operator" data-insert="tan(">tan</button>
+        <button class="key small operator" data-insert="sqrt(">√</button>
+        <button class="key small operator" data-insert="^">xʸ</button>
+        <button class="key small operator" data-insert="log(">log</button>
+        <button class="key small operator" data-insert="ln(">ln</button>
+        <button class="key small operator" data-insert="π">π</button>
+        <button class="key small operator" data-insert="e">e</button>
+        <button class="key small operator" data-insert="!">n!</button>
+        <button class="key small operator" data-insert="asin(">sin⁻¹</button>
+        <button class="key small operator" data-insert="acos(">cos⁻¹</button>
+        <button class="key small operator" data-insert="atan(">tan⁻¹</button>
+        <button class="key small operator" data-insert="abs(">abs</button>
+        <button class="key small operator" data-insert="^2">x²</button>
+      </div>
+
+      <div class="keypad" id="keypad">
+        <button class="key danger" data-action="clear">AC</button>
+        <button class="key operator" data-action="backspace" aria-label="Backspace">⌫</button>
+        <button class="key operator" data-insert="(">(</button>
+        <button class="key operator" data-insert=")">)</button>
+
+        <button class="key" data-insert="7">7</button>
+        <button class="key" data-insert="8">8</button>
+        <button class="key" data-insert="9">9</button>
+        <button class="key operator" data-insert="÷">÷</button>
+
+        <button class="key" data-insert="4">4</button>
+        <button class="key" data-insert="5">5</button>
+        <button class="key" data-insert="6">6</button>
+        <button class="key operator" data-insert="×">×</button>
+
+        <button class="key" data-insert="1">1</button>
+        <button class="key" data-insert="2">2</button>
+        <button class="key" data-insert="3">3</button>
+        <button class="key operator" data-insert="−">−</button>
+
+        <button class="key operator" data-insert="%">%</button>
+        <button class="key" data-insert="0">0</button>
+        <button class="key" data-insert=".">.</button>
+        <button class="key operator" data-insert="+">+</button>
+
+        <button class="key operator" data-action="copy" title="Copy result">⧉</button>
+        <button class="key" data-action="sign">±</button>
+        <button class="key equal wide" data-action="equals">=</button>
+      </div>
+      <div class="helper">Keyboard: Enter = calculate · Esc = clear · Backspace = delete</div>
+    </section>
+
+    <div class="side-stack">
+      <section class="card" id="currencyCard">
+        <div class="topline">
+          <div class="section-title">💱 Currency converter</div>
+          <span class="pill">USD → INR</span>
+        </div>
+        <div class="field-label">Amount in US dollars (USD)</div>
+        <input class="field" id="usdAmount" type="number" min="0" step="any" value="1" placeholder="Enter USD amount">
+        <button class="primary" id="convertBtn">Convert to INR</button>
+        <div class="currency-result">
+          <div class="note">Converted amount</div>
+          <div class="big-money" id="inrResult">—</div>
+          <div class="note" id="exchangeRate">Fetching exchange rate when requested…</div>
+        </div>
+        <p class="note">Uses an online exchange-rate service. The rate can change and may differ from bank rates or fees.</p>
+      </section>
+
+      <section class="card" id="historyCard">
+        <div class="topline">
+          <div class="section-title">◷ Calculation history</div>
+          <span class="pill" id="historyCount">0 saved</span>
+        </div>
+        <div class="history-actions">
+          <button class="pill" id="clearHistory">Clear all</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="empty">Your calculations will appear here.</div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>Nova Calculator · Your history is saved in this browser</footer>
+</div>
+</body>
+</html>
